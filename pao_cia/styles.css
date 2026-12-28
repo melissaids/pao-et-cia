@@ -1,0 +1,538 @@
+/* ==========================================================================
+   1. VARIABLES & RESET (ROOT)
+   ========================================================================== */
+:root {
+    --couleur-principale: #26466C;
+    --couleur-secondaire: #D8A753;
+    --couleur-fond: #1c1c1c;
+    --couleur-texte: #F9F9F9;
+    --couleur-muted: #bbb;
+    --couleur-card: #EBF2FA;
+    --couleur-attention: #C73E10;
+    --couleur-validation: #058C42;
+    --couleur-btnhover: #a7813f;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    --transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
+    margin: 0;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==========================================================================
+   2. NAVIGATION (Fix Logo & Sticky)
+   ========================================================================== */
+.navbar {
+    background: var(--couleur-principale);
+    padding: 10px 0;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar .nav-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    margin: 0; padding: 0;
+}
+
+.logo-container { display: flex; align-items: center; gap: 15px; text-decoration: none; }
+
+.logo-img {
+    height: 65px;
+    width: auto;
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.1));
+}
+
+#logo-title {
+    color: var(--couleur-secondaire);
+    font-size: 1.4rem;
+    margin: 0;
+    font-weight: bold;
+}
+
+.nav-links li a {
+    color: var(--couleur-texte);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.nav-links li a:hover, .nav-links li a.active { color: var(--couleur-secondaire); }
+
+/* ==========================================================================
+   3. DASHBOARD ADMIN & BOUTON AJOUTER (Fix Violet)
+   ========================================================================== */
+.admin-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 40px;
+    border: 1px solid rgba(216, 167, 83, 0.2);
+}
+
+/* Fix du bouton violet : On force le vert et le blanc même si visité */
+.btn-add, a.btn-add, a.btn-add:visited {
+    background-color: var(--couleur-validation) !important;
+    color: white !important;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    transition: var(--transition);
+    border: none;
+}
+
+.btn-add:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow: 0 6px 15px rgba(5, 140, 66, 0.4);
+}
+
+.admin-controls input[type="text"], .admin-controls select {
+    background: #2a2a2a;
+    border: 1px solid #444;
+    color: white;
+    padding: 12px 15px;
+    border-radius: 8px;
+}
+
+/* ==========================================================================
+   4. GRILLES DE CARTES (Catalogue & Commande)
+   ========================================================================== */
+.grille-produits, .grille-produits-commande, .admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 40px 0;
+}
+
+.card, .admin-card, .product-list-item {
+    background: var(--couleur-card);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform var(--transition), box-shadow var(--transition);
+    color: #232323;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.card:hover, .admin-card:hover, .product-list-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.5);
+}
+
+.card img, .admin-card img, .product-order-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-bottom: 4px solid var(--couleur-secondaire);
+}
+
+.card-body, .admin-card-content, .product-order-info {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* ==========================================================================
+   5. DÉTAIL PRODUIT & ALLERGÈNES
+   ========================================================================== */
+.product-detail-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 50px;
+    background: var(--couleur-card);
+    padding: 50px;
+    border-radius: 20px;
+    color: #232323;
+    text-align: left;
+    margin: 40px 0;
+} 
+
+.order-badge-allergen {
+    font-size: 0.65rem;
+    background: rgba(199, 62, 16, 0.1);
+    color: var(--couleur-attention);
+    border: 1px solid var(--couleur-attention);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+    margin: 2px;
+}
+
+/* ==========================================================================
+   6. SUIVI COMMANDES CLIENT (Dashboard)
+   ========================================================================== */
+.user-order-card {
+    background: var(--couleur-card);
+    border-radius: 15px;
+    color: #232323;
+    overflow: hidden;
+    margin-bottom: 25px;
+    text-align: left;
+    box-shadow: var(--shadow);
+}
+
+.order-header {
+    background: var(--couleur-principale);
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    color: white;
+}
+
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+.status-enattente { background: #ffeeba; color: #856404; }
+.status-prête { background: #d4edda; color: #155724; }
+.status-livrée { background: #d1ecf1; color: #0c5460; }
+
+/* ==========================================================================
+   7. BOUTONS & FOOTER
+   ========================================================================== */
+.btn-secondary, .btn-submit, .btn-edit, .btn-deconnexion, button {
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+}
+
+button, .btn-secondary, .btn-deconnexion { background: var(--couleur-secondaire); color: var(--couleur-fond); }
+.btn-submit { background: var(--couleur-validation); color: white; }
+.footer-links a {
+    color: var(--couleur-texte);
+    text-decoration: none;
+    margin-right: 15px;
+    font-size: 0.9rem;
+}
+
+footer {
+    background-color: #121212;
+    padding: 60px 0 20px;
+    border-top: 3px solid var(--couleur-secondaire);
+    text-align: left;
+    margin-top: 60px;
+}
+
+/* ==========================================================================
+   8. RESPONSIVE
+   ========================================================================== */
+@media (max-width: 768px) {
+    .navbar .nav-links { flex-direction: column; gap: 15px; }
+    .product-detail-layout { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   DESIGN DES FORMULAIRES ADMIN (Ajout/Modification)
+   ========================================================================== */
+
+/* Style global du formulaire */
+form {
+    max-width: 600px;
+    margin: 40px auto;
+    background: rgba(255, 255, 255, 0.05); /* Fond sombre transparent */
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(216, 167, 83, 0.2); /* Bordure dorée très fine */
+    text-align: left; /* Aligne les labels à gauche */
+    color: var(--couleur-texte);
+}
+
+/* Style des paragraphes dans le formulaire */
+form p {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column; /* Label au-dessus du champ */
+    gap: 8px;
+    color: var(--couleur-secondaire); /* Texte doré pour les labels */
+    font-weight: 500;
+}
+
+/* Style des champs de saisie, sélecteurs et zones de texte */
+form input[type="text"],
+form input[type="number"],
+form select,
+form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    background: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: white;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* État Focus (clic sur le champ) */
+form input:focus, 
+form select:focus, 
+form textarea:focus {
+    outline: none;
+    border-color: var(--couleur-secondaire);
+    box-shadow: 0 0 0 3px rgba(216, 167, 83, 0.2);
+}
+
+/* --- Section Spécifique Allergènes --- */
+form p strong {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    color: var(--couleur-secondaire);
+}
+
+/* Aligner les cases à cocher horizontalement */
+form input[type="checkbox"] {
+    margin-right: 10px;
+    width: auto; /* Empêche de prendre toute la largeur */
+    cursor: pointer;
+}
+
+/* Style spécifique pour le bloc de checkboxes */
+form .allergen-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 colonnes pour les allergènes */
+    gap: 10px;
+    background: rgba(0,0,0,0.2);
+    padding: 15px;
+    border-radius: 8px;
+}
+
+/* --- Bouton de Soumission --- */
+form button[type="submit"] {
+    width: 100%;
+    margin-top: 20px;
+    background-color: var(--couleur-validation); /* Ton vert de validation */
+    color: white;
+    font-size: 1rem;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 10px rgba(5, 140, 66, 0.3);
+}
+
+form button[type="submit"]:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow: 0 6px 15px rgba(5, 140, 66, 0.4);
+}
+
+/* Lien retour stylisé */
+a[href="admin_page.php"] {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--couleur-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+a[href="admin_page.php"]:hover {
+    color: var(--couleur-secondaire);
+    transform: translateX(-5px);
+}
+
+a {
+    color: var(--couleur-secondaire)
+}
+
+/* ==========================================================================
+   DESIGN DE LA PAGE DÉTAIL PRODUIT (produit_detail.php)
+   ========================================================================== */
+
+/* Conteneur principal en grille */
+.product-detail-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 60px;
+    background: var(--couleur-card); /* Fond clair pour le contenu */
+    padding: 50px;
+    border-radius: 20px;
+    color: #232323;
+    text-align: left;
+    margin: 40px auto;
+    box-shadow: var(--shadow);
+    align-items: start;
+}
+
+/* Style de l'image du produit */
+.detail-image img {
+    width: 100%;
+    height: auto;
+    max-height: 600px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Informations textuelles */
+.detail-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.detail-info h1 {
+    color: var(--couleur-principale); /* Bleu marine */
+    margin: 0;
+    font-size: 2.5rem;
+}
+
+.detail-price {
+    font-size: 2rem;
+    color: var(--couleur-secondaire); /* Doré */
+    font-weight: bold;
+}
+
+/* Badges de catégorie et d'allergènes */
+.badge-cat {
+    background: var(--couleur-principale);
+    color: white;
+    padding: 6px 15px;
+    border-radius: 25px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    display: inline-block;
+    width: fit-content;
+}
+
+.detail-description h3, 
+.detail-allergens h3 {
+    color: var(--couleur-principale);
+    border-bottom: 2px solid var(--couleur-secondaire);
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+.detail-allergens ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.detail-allergens li {
+    background: rgba(199, 62, 16, 0.1); /* Fond léger rouge attention */
+    color: var(--couleur-attention);
+    border: 1px solid var(--couleur-attention);
+    padding: 5px 15px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* Boutons d'action en bas de page */
+.detail-actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn-back {
+    color: var(--couleur-muted);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+}
+
+.btn-back:hover {
+    color: var(--couleur-principale);
+    transform: translateX(-5px);
+}
+
+/* ==========================================================================
+   DESIGN DU DASHBOARD CENTRAL (admin_dashboard.php)
+   ========================================================================== */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 50px;
+    padding-bottom: 50px;
+}
+
+.dashboard-item {
+    background: var(--couleur-card); /* Utilise ton bleu très clair */
+    padding: 40px;
+    border-radius: 20px;
+    color: #232323;
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.dashboard-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.dash-icon {
+    font-size: 4rem;
+    margin-bottom: 10px;
+}
+
+.dashboard-item h2 {
+    color: var(--couleur-principale); /* Bleu marine */
+    margin: 0;
+}
+
+.dashboard-item p {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.dashboard-item .btn-add {
+    width: 100%;
+    text-align: center;
+}
